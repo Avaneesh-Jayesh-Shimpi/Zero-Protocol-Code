@@ -111,7 +111,7 @@ ZeroProtocol is a competitive multiplayer shooter where players fight it out acr
 - Other players should click Join and connect to the host's lobby.
   
 ## Game Download Link
-https://drive.google.com/file/d/1_Bl1F8d6G-uNjboDUplh_ORvfZkaL4H0/view?usp=sharing
+[https://drive.google.com/file/d/1_Bl1F8d6G-uNjboDUplh_ORvfZkaL4H0/view?usp=sharing](https://drive.google.com/file/d/1sTYBIwMjVzqy9hMc-T9i6bqa3QGLdPbl/view?usp=sharing)
 
 ## License
 All rights reserved. Shared for portfolio purposes only.
