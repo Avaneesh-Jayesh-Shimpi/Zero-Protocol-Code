@@ -97,9 +97,9 @@ ZeroProtocol is a competitive multiplayer shooter where players fight it out acr
 ## Getting Started
 
 ### Requirements
-- Unreal Engine 5.7
+- Unreal Engine 5.8+
 - To run the project, right-click `ZeroProtocol.uproject`, select **Generate Visual Studio project files**, then open `ZeroProtocol.uproject`.
-- Visual Studio 2022 (Windows) or Xcode (macOS) with the Unreal C++ toolchain
+- Visual Studio 2022 (Windows)
 - An Online Subsystem plugin (e.g. Steam or EOS) wired up through the project's `MultiplayerSessionsSubsystem`
 
 ## Multiplayer Setup Guide
