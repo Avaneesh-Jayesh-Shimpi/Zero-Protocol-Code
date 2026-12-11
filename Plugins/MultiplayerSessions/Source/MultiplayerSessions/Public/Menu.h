@@ -36,6 +36,21 @@ protected:
 	void OnStartSession(bool bWasSuccessful);
 
 private:
+	UPROPERTY(meta = (BindWidget))
+	class UCheckBox* FiveMinCheckBox;
+
+	UPROPERTY(meta = (BindWidget))
+	UCheckBox* TenMinCheckBox;
+
+	UFUNCTION()
+	void OnFiveMinChanged(bool bIsChecked);
+
+	UFUNCTION()
+	void OnTenMinChanged(bool bIsChecked);
+
+	void SetMatchTimeMinutes(int32 Minutes);
+
+	int32 MatchTimeMinutes{5};
 
 	UPROPERTY(meta = (BindWidget))
 	class UButton* HostButton;

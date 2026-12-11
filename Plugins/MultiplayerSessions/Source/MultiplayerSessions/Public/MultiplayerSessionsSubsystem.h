@@ -50,6 +50,8 @@ public:
 	int32 DesiredNumPublicConnections{};
 	FString DesiredMatchType{};
 	
+	float DesiredMatchTime{0.f};
+	
 	
 protected:
 

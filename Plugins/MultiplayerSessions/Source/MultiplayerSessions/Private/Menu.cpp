@@ -3,6 +3,7 @@
 
 #include "Menu.h"
 #include "Components/Button.h"
+#include "Components/CheckBox.h"
 #include "MultiplayerSessionsSubsystem.h"
 #include "OnlineSessionSettings.h"
 #include "OnlineSubsystem.h"
@@ -61,6 +62,16 @@ bool UMenu::Initialize()
 	{
 		JoinButton->OnClicked.AddDynamic(this, &ThisClass::JoinButtonClicked);
 	}
+	
+	if (FiveMinCheckBox)
+	{
+		FiveMinCheckBox->OnCheckStateChanged.AddDynamic(this, &ThisClass::OnFiveMinChanged);
+	}
+	if (TenMinCheckBox)
+	{
+		TenMinCheckBox->OnCheckStateChanged.AddDynamic(this, &ThisClass::OnTenMinChanged);
+	}
+	SetMatchTimeMinutes(5); // default selection
 
 	return true;
 }
@@ -152,6 +163,7 @@ void UMenu::HostButtonClicked()
 	HostButton->SetIsEnabled(false);
 	if (MultiplayerSessionsSubsystem)
 	{
+		MultiplayerSessionsSubsystem->DesiredMatchTime = MatchTimeMinutes * 60.f;
 		MultiplayerSessionsSubsystem->CreateSession(NumPublicConnections, MatchType);
 	}
 }
@@ -179,4 +191,23 @@ void UMenu::MenuTearDown()
 			PlayerController->SetShowMouseCursor(false);
 		}
 	}
+}
+
+
+void UMenu::OnFiveMinChanged(bool bIsChecked)
+{
+	SetMatchTimeMinutes(5);
+}
+
+void UMenu::OnTenMinChanged(bool bIsChecked)
+{
+	SetMatchTimeMinutes(10);
+}
+
+// Acts like radio buttons: exactly one box is always checked
+void UMenu::SetMatchTimeMinutes(int32 Minutes)
+{
+	MatchTimeMinutes = Minutes;
+	if (FiveMinCheckBox) FiveMinCheckBox->SetIsChecked(Minutes == 5);
+	if (TenMinCheckBox) TenMinCheckBox->SetIsChecked(Minutes == 10);
 }
